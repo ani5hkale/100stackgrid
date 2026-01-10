@@ -131,7 +131,11 @@ export async function POST(req: Request) {
                     code: text
                 });
 
-            if (saveError) console.error("Failed to save app", saveError);
+            if (saveError) {
+                console.error("Failed to save app", saveError);
+            } else {
+                return NextResponse.json({ html: text, saved: true });
+            }
 
         } else {
             // Self-healing if profile missing (should rarely happen with trigger)
@@ -141,7 +145,7 @@ export async function POST(req: Request) {
             if (insertError) console.error("Failed to create missing profile", insertError);
         }
 
-        return NextResponse.json({ html: text });
+        return NextResponse.json({ html: text, saved: false });
     } catch (error: any) {
         console.error("Gemini API Error:", error);
         const errorMessage = error.message || "Failed to generate app";
