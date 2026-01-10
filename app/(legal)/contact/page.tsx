@@ -31,9 +31,9 @@ export default function ContactPage() {
                             <h3 className="font-semibold text-white">Address</h3>
                             <p className="leading-relaxed">
                                 Anish Janardan Kale<br />
-                                Saraswati nagar, indraprasth colony, murbad road<br />
-                                Kalyan, Maharashtra 421301<br />
-                                India
+                                Swaraj Apartment, Flat No. 303,<br />
+                                Vrundavan Colony, Azadnagar,<br />
+                                Kothrud, Pune, India.
                             </p>
                         </div>
                     </div>
