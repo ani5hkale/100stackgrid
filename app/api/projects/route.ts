@@ -21,7 +21,8 @@ export async function GET() {
             return NextResponse.json({ error: dbError.message }, { status: 500 });
         }
 
-        return NextResponse.json({ projects: apps || [] });
+        console.log(`[API/projects] User: ${user.id}, Projects Found: ${apps?.length || 0}`);
+        return NextResponse.json({ projects: apps || [], user_id: user.id });
     } catch (error: any) {
         return NextResponse.json({ error: error.message }, { status: 500 });
     }

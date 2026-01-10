@@ -22,6 +22,18 @@ create table if not exists generated_apps (
   created_at timestamptz default now()
 );
 
+-- CRITICAL FIX: Ensure 'name' column exists
+do $$ 
+begin
+    if not exists (select 1 from information_schema.columns where table_name = 'generated_apps' and column_name = 'name') then
+        alter table generated_apps add column name text;
+    end if;
+
+    if not exists (select 1 from information_schema.columns where table_name = 'generated_apps' and column_name = 'deployment_url') then
+        alter table generated_apps add column deployment_url text;
+    end if;
+end $$;
+
 -- 3. Re-enable RLS and policies for generated_apps to be safe
 alter table generated_apps enable row level security;
 
