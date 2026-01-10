@@ -37,17 +37,15 @@ export default function ProfilePage() {
             }
             setProfile(profileData);
 
-            // Fetch Generated Apps
-            const { data: appsData, error: appsError } = await supabase
-                .from("generated_apps")
-                .select("*")
-                .eq("user_id", user.id)
-                .order("created_at", { ascending: false });
-
-            if (appsError) {
-                console.error("Apps fetch error:", appsError);
+            // Fetch Generated Apps (via API)
+            try {
+                const res = await fetch("/api/projects");
+                if (!res.ok) throw new Error("Failed to fetch projects");
+                const data = await res.json();
+                setApps(data.projects || []);
+            } catch (err) {
+                console.error("Apps fetch error:", err);
             }
-            setApps(appsData || []);
 
             setIsLoading(false);
         };
