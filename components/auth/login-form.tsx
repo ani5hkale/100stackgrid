@@ -23,7 +23,7 @@ export default function LoginForm() {
 
         try {
             if (isSignUp) {
-                const { error } = await supabase.auth.signUp({
+                const { data, error } = await supabase.auth.signUp({
                     email,
                     password,
                     options: {
@@ -34,7 +34,13 @@ export default function LoginForm() {
                     },
                 });
                 if (error) throw error;
-                alert("Check your email for the confirmation link!");
+
+                if (data.session) {
+                    router.push("/");
+                    router.refresh();
+                } else {
+                    alert("Check your email for the confirmation link!");
+                }
             } else {
                 const { error } = await supabase.auth.signInWithPassword({
                     email,
