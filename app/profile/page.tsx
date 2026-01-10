@@ -26,19 +26,27 @@ export default function ProfilePage() {
             setUser(user);
 
             // Fetch Profile
-            const { data: profileData } = await supabase
+            const { data: profileData, error: profileError } = await supabase
                 .from("profiles")
                 .select("*")
                 .eq("id", user.id)
                 .single();
+
+            if (profileError) {
+                console.error("Profile fetch error:", profileError);
+            }
             setProfile(profileData);
 
             // Fetch Generated Apps
-            const { data: appsData } = await supabase
+            const { data: appsData, error: appsError } = await supabase
                 .from("generated_apps")
                 .select("*")
                 .eq("user_id", user.id)
                 .order("created_at", { ascending: false });
+
+            if (appsError) {
+                console.error("Apps fetch error:", appsError);
+            }
             setApps(appsData || []);
 
             setIsLoading(false);
