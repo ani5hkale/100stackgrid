@@ -104,7 +104,7 @@ export default function RewardsPage() {
                                             <label className="text-sm font-medium">Full Name</label>
                                             <Input
                                                 required
-                                                placeholder="Anish Kale"
+                                                placeholder="Full Name"
                                                 className="bg-zinc-950 border-zinc-800 focus-visible:ring-white"
                                                 value={formData.name}
                                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
