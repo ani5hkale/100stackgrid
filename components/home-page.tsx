@@ -113,9 +113,9 @@ export default function HomePage() {
             <main className="min-h-screen bg-black text-white font-sans selection:bg-zinc-800">
                 <div className="max-w-6xl mx-auto px-6 pb-8 flex flex-col min-h-screen">
                     {/* Header: Sticky, Blurry, Black/50 */}
-                    <nav className="sticky top-0 z-50 flex justify-between items-center py-4 mb-20 bg-black/50 backdrop-blur-md border-b border-white/10 -mx-6 px-6">
-                        <div className="flex items-center gap-3">
-                            <div className="text-xl font-bold tracking-tighter">100StackGrid</div>
+                    <nav className="sticky top-0 z-50 flex justify-between items-center py-4 mb-20 bg-black/50 backdrop-blur-md border-b border-white/10 -mx-6 px-4 md:px-6">
+                        <div className="flex items-center gap-2 md:gap-3">
+                            <div className="text-lg md:text-xl font-bold tracking-tighter">100StackGrid</div>
                         </div>
                         <div className="flex items-center gap-4">
                             {user ? (
@@ -187,7 +187,7 @@ export default function HomePage() {
                     </div>
 
                     {/* Footer */}
-                    <div className="flex justify-center gap-8 text-sm text-zinc-400 font-medium py-10 border-t border-zinc-800/50 mt-12 bg-black">
+                    <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-sm text-zinc-400 font-medium py-10 border-t border-zinc-800/50 mt-12 bg-black">
                         <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
                         <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
                         <Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link>

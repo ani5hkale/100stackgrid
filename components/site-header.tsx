@@ -30,16 +30,16 @@ export function SiteHeader() {
     };
 
     return (
-        <nav className="sticky top-0 z-50 flex justify-between items-center py-4 bg-black/50 backdrop-blur-md border-b border-white/10 px-6">
-            <Link href="/" className="flex items-center gap-3">
-                <div className="text-xl font-bold tracking-tighter text-white">100StackGrid</div>
+        <nav className="sticky top-0 z-50 flex justify-between items-center py-4 bg-black/50 backdrop-blur-md border-b border-white/10 px-4 md:px-6">
+            <Link href="/" className="flex items-center gap-2 md:gap-3">
+                <div className="text-lg md:text-xl font-bold tracking-tighter text-white">100StackGrid</div>
             </Link>
 
-            <div className="flex items-center gap-6">
-                <Link href="/pricing" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+            <div className="flex items-center gap-4 md:gap-6">
+                <Link href="/pricing" className="text-xs md:text-sm font-medium text-zinc-400 hover:text-white transition-colors">
                     Pricing
                 </Link>
-                <Link href="/contact" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+                <Link href="/contact" className="text-xs md:text-sm font-medium text-zinc-400 hover:text-white transition-colors">
                     Contact
                 </Link>
 
