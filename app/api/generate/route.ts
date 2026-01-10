@@ -59,7 +59,7 @@ export async function POST(req: Request) {
         // Check usage limits
         const { data: profile, error: profileError } = await supabase
             .from("profiles")
-            .select("subscription_tier, generations_count")
+            .select("subscription_tier, generations_count, generations_limit")
             .eq("id", user.id)
             .single();
 
@@ -68,11 +68,11 @@ export async function POST(req: Request) {
         }
 
         if (profile) {
-            // Logic: Free tier gets 1 generation.
-            // If count >= 1 and tier is 'free', deny.
-            if (profile.subscription_tier === 'free' && profile.generations_count >= 1) {
+            // Logic: Check against dynamic limit
+            const limit = profile.generations_limit || 1;
+            if (profile.generations_count >= limit) {
                 return NextResponse.json(
-                    { error: "Free limit reached. Please upgrade to continue.", limitReached: true },
+                    { error: `Limit reached (${limit} projects). Please upgrade to create more.`, limitReached: true },
                     { status: 403 }
                 );
             }
@@ -112,21 +112,32 @@ export async function POST(req: Request) {
 
         text = text.replace(/^```html\s*/, "").replace(/\s*```$/, "");
 
-        // Increment usage count logic
+        // Increment usage count logic AND save app
         if (profile) {
             const { error: updateError } = await supabase
                 .from("profiles")
                 .update({ generations_count: profile.generations_count + 1 })
                 .eq("id", user.id);
 
-            if (updateError) {
-                console.error("Failed to update count", updateError);
-            }
+            if (updateError) console.error("Failed to update count", updateError);
+
+            // Access Name from request
+            const { error: saveError } = await supabase
+                .from("generated_apps")
+                .insert({
+                    user_id: user.id,
+                    name: name,
+                    prompt: idea,
+                    code: text
+                });
+
+            if (saveError) console.error("Failed to save app", saveError);
+
         } else {
+            // Self-healing if profile missing (should rarely happen with trigger)
             const { error: insertError } = await supabase
                 .from("profiles")
-                .insert({ id: user.id, email: user.email, generations_count: 1 });
-
+                .insert({ id: user.id, email: user.email, generations_count: 1, generations_limit: 1 });
             if (insertError) console.error("Failed to create missing profile", insertError);
         }
 

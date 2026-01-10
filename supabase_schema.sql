@@ -2,8 +2,10 @@
 create table profiles (
   id uuid references auth.users on delete cascade not null primary key,
   email text,
-  subscription_tier text default 'free', -- 'free' or 'pro'
+  full_name text,
+  subscription_tier text default 'free', -- 'free', 'starter', 'pro', 'business'
   generations_count int default 0,
+  generations_limit int default 1,     -- 1 for free, 5 for starter, 15 for pro, 50 for business
   subscription_end_date timestamptz
 );
 
@@ -24,6 +26,7 @@ create policy "Users can update own profile." on profiles
 create table generated_apps (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references auth.users not null,
+  name text,
   prompt text not null,
   code text not null,
   created_at timestamptz default now()
@@ -42,8 +45,13 @@ create policy "Users can insert own apps" on generated_apps
 create or replace function public.handle_new_user()
 returns trigger as $$
 begin
-  insert into public.profiles (id, email)
-  values (new.id, new.email);
+  insert into public.profiles (id, email, full_name, generations_limit)
+  values (
+    new.id, 
+    new.email, 
+    new.raw_user_meta_data->>'full_name',
+    1 -- Default limit
+  );
   return new;
 end;
 $$ language plpgsql security definer;
