@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   title: "SaaS Generator",
   description: "Generate single-file SaaS tools with AI",
   icons: {
-    icon: "/logo.png?v=2",
-    shortcut: "/logo.png?v=2",
-    apple: "/logo.png?v=2",
+    icon: "/brand.png",
+    shortcut: "/brand.png",
+    apple: "/brand.png",
   },
 };
 

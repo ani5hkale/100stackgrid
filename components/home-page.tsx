@@ -115,7 +115,7 @@ export default function HomePage() {
                     {/* Header: Sticky, Blurry, Black/50 */}
                     <nav className="sticky top-0 z-50 flex justify-between items-center py-4 mb-20 bg-black/50 backdrop-blur-md border-b border-white/10 -mx-6 px-6">
                         <div className="flex items-center gap-3">
-                            <img src="/logo.png" alt="Logo" className="h-8 w-auto" />
+                            <img src="/brand.png" alt="Logo" className="h-8 w-auto" />
                             <div className="text-xl font-bold tracking-tighter">100StackGrid</div>
                         </div>
                         <div className="flex items-center gap-4">
@@ -207,7 +207,7 @@ export default function HomePage() {
                 {/* Header (App View) */}
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setShowApp(false)}>
-                        <img src="/logo.png" alt="Logo" className="h-8 w-auto" />
+                        <img src="/brand.png" alt="Logo" className="h-8 w-auto" />
                         <div className="text-xl font-bold">StackGrid</div>
                     </div>
                     <div className="flex items-center gap-4">
