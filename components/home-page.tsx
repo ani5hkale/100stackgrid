@@ -126,9 +126,14 @@ export default function HomePage() {
                                     </Button>
                                 </div>
                             ) : (
-                                <Link href="/login">
-                                    <Button variant="outline" className="bg-transparent border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white transition-colors">Log In</Button>
-                                </Link>
+                                <div className="flex items-center gap-4">
+                                    <Link href="/pricing" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+                                        Pricing
+                                    </Link>
+                                    <Link href="/login">
+                                        <Button variant="outline" className="bg-transparent border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white transition-colors">Log In</Button>
+                                    </Link>
+                                </div>
                             )}
                         </div>
                     </nav>
