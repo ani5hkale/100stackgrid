@@ -52,3 +52,21 @@ $$ language plpgsql security definer;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+-- Create a table for Content Reward Program applicants
+create table promoters (
+  id uuid default gen_random_uuid() primary key,
+  name text not null,
+  email text not null,
+  platform text, -- e.g. YouTube, TikTok, X
+  profile_url text,
+  pitch text,
+  status text default 'pending', -- pending, approved, rejected
+  created_at timestamptz default now()
+);
+
+alter table promoters enable row level security;
+
+-- Allow anyone (public/anon) to submit an application
+create policy "Allow public insert application" on promoters
+  for insert with check (true);

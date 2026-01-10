@@ -1,66 +1,44 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Phone, MapPin, User } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function ContactPage() {
     return (
-        <div className="container max-w-2xl mx-auto py-20 px-4">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Contact Us</CardTitle>
-                    <CardDescription>
-                        We are here to help. Reach out to us for any inquiries.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                    <div className="flex items-center space-x-4">
-                        <div className="bg-zinc-100 p-2 rounded-full">
-                            <User className="w-5 h-5 text-zinc-900" />
-                        </div>
+        <div className="min-h-screen bg-black text-white selection:bg-zinc-800">
+            <SiteHeader />
+            <div className="container mx-auto py-12 px-4 max-w-4xl">
+                <h1 className="text-4xl font-bold mb-8">Contact Us</h1>
+
+                <div className="space-y-8 text-zinc-300">
+                    <div className="flex items-start gap-4">
+                        <Mail className="h-6 w-6 mt-1" />
                         <div>
-                            <p className="text-sm font-medium text-zinc-500">Owner</p>
-                            <p className="font-semibold">Anish Janardan Kale</p>
+                            <h3 className="font-semibold text-white">Email</h3>
+                            <p>support@100stackgrid.com</p>
                         </div>
                     </div>
 
-                    <div className="flex items-center space-x-4">
-                        <div className="bg-zinc-100 p-2 rounded-full">
-                            <Mail className="w-5 h-5 text-zinc-900" />
-                        </div>
+                    <div className="flex items-start gap-4">
+                        <Phone className="h-6 w-6 mt-1" />
                         <div>
-                            <p className="text-sm font-medium text-zinc-500">Email</p>
-                            <a href="mailto:support@100stackgrid.com" className="font-semibold hover:underline">
-                                support@100stackgrid.com
-                            </a>
+                            <h3 className="font-semibold text-white">Phone</h3>
+                            <p>+91 8080836602</p>
                         </div>
                     </div>
 
-                    <div className="flex items-center space-x-4">
-                        <div className="bg-zinc-100 p-2 rounded-full">
-                            <Phone className="w-5 h-5 text-zinc-900" />
-                        </div>
+                    <div className="flex items-start gap-4">
+                        <MapPin className="h-6 w-6 mt-1" />
                         <div>
-                            <p className="text-sm font-medium text-zinc-500">Phone</p>
-                            <a href="tel:+918080836602" className="font-semibold hover:underline">
-                                +91 8080836602
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="flex items-start space-x-4">
-                        <div className="bg-zinc-100 p-2 rounded-full mt-1">
-                            <MapPin className="w-5 h-5 text-zinc-900" />
-                        </div>
-                        <div>
-                            <p className="text-sm font-medium text-zinc-500">Address</p>
-                            <p className="font-semibold leading-relaxed">
-                                Swaraj Apartment, Flat No. 303,<br />
-                                Vrundavan Colony, Azadnagar,<br />
-                                Kothrud, Pune, India.
+                            <h3 className="font-semibold text-white">Address</h3>
+                            <p className="leading-relaxed">
+                                Anish Janardan Kale<br />
+                                Saraswati nagar, indraprasth colony, murbad road<br />
+                                Kalyan, Maharashtra 421301<br />
+                                India
                             </p>
                         </div>
                     </div>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
         </div>
     );
 }

@@ -1,41 +1,24 @@
+import { SiteHeader } from "@/components/site-header";
+
 export default function PrivacyPage() {
     return (
-        <div className="container max-w-3xl mx-auto py-20 px-4 prose prose-zinc dark:prose-invert">
-            <h1 className="text-3xl font-bold tracking-tight mb-8">Privacy Policy</h1>
+        <div className="min-h-screen bg-black text-white selection:bg-zinc-800">
+            <SiteHeader />
+            <div className="container mx-auto py-12 px-4 max-w-4xl prose prose-invert">
+                <h1>Privacy Policy</h1>
+                <p>Last updated: {new Date().toLocaleDateString()}</p>
 
-            <section className="space-y-4 mb-8">
-                <h2 className="text-xl font-semibold">1. Information Collection</h2>
-                <p className="text-zinc-600 dark:text-zinc-400">
-                    We collect information you provide directly to us when you create an account, generate tools, or communicate with us.
-                    This includes your email address, billing information, and the content of the tools you generate.
-                </p>
-            </section>
+                <h2>1. Information We Collect</h2>
+                <p>We collect information you provide directly to us, such as when you create an account, subscribe to our newsletter, or contact us for support.</p>
 
-            <section className="space-y-4 mb-8">
-                <h2 className="text-xl font-semibold">2. Use of Information</h2>
-                <p className="text-zinc-600 dark:text-zinc-400">
-                    We use your information to provide, maintain, and improve our services, process transactions, and communicate with you.
-                </p>
-            </section>
+                <h2>2. How We Use Your Information</h2>
+                <p>We use the information we collect to provide, maintain, and improve our services, including to process transactions and send you related information.</p>
 
-            <section className="space-y-4 mb-8">
-                <h2 className="text-xl font-semibold">3. Data Security</h2>
-                <p className="text-zinc-600 dark:text-zinc-400">
-                    We implement reasonable security measures to protect your information. However, no method of transmission over the Internet is 100% secure.
-                </p>
-            </section>
+                <h2>3. Data Security</h2>
+                <p>We take reasonable measures to help protect information about you from loss, theft, misuse and unauthorized access, disclosure, alteration and destruction.</p>
 
-            <section className="space-y-4 mb-8">
-                <h2 className="text-xl font-semibold">4. Contact Us</h2>
-                <p className="text-zinc-600 dark:text-zinc-400">
-                    If you have questions about this Privacy Policy, please contact us at <a href="mailto:support@100stackgrid.com" className="underline">support@100stackgrid.com</a>.
-                </p>
-            </section>
-
-            <div className="mt-12 pt-8 border-t border-zinc-200">
-                <p className="text-sm text-zinc-500">
-                    Last updated: {new Date().toLocaleDateString()}
-                </p>
+                <h2>4. Contact Us</h2>
+                <p>If you have questions about this Privacy Policy, please contact us at support@100stackgrid.com.</p>
             </div>
         </div>
     );
