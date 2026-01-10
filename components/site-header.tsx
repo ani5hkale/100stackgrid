@@ -32,16 +32,12 @@ export function SiteHeader() {
     return (
         <nav className="sticky top-0 z-50 flex justify-between items-center py-4 bg-black/50 backdrop-blur-md border-b border-white/10 px-6">
             <Link href="/" className="flex items-center gap-3">
-                <img src="/icon.png?v=final" alt="Logo" className="h-8 w-auto" />
                 <div className="text-xl font-bold tracking-tighter text-white">100StackGrid</div>
             </Link>
 
             <div className="flex items-center gap-6">
                 <Link href="/pricing" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
                     Pricing
-                </Link>
-                <Link href="/rewards" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
-                    Rewards
                 </Link>
                 <Link href="/contact" className="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
                     Contact
