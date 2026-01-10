@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Loader2 } from "lucide-react";
 
 export default function LoginForm() {
+    const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -27,6 +28,9 @@ export default function LoginForm() {
                     password,
                     options: {
                         emailRedirectTo: `${location.origin}/auth/callback`,
+                        data: {
+                            full_name: name,
+                        }
                     },
                 });
                 if (error) throw error;
@@ -59,6 +63,17 @@ export default function LoginForm() {
             </CardHeader>
             <form onSubmit={handleAuth}>
                 <CardContent className="space-y-4">
+                    {isSignUp && (
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium">Full Name</label>
+                            <Input
+                                placeholder="John Doe"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                required
+                            />
+                        </div>
+                    )}
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Email</label>
                         <Input
