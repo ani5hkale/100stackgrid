@@ -77,6 +77,9 @@ export default function HomePage() {
 
             const data = await response.json();
             setGeneratedCode(data.html);
+            if (data.saved) {
+                alert("Project generated and saved to your Profile!");
+            }
             setViewMode("preview");
         } catch (error: any) {
             console.error(error);

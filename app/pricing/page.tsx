@@ -75,7 +75,11 @@ export default function PricingPage() {
                                 </ul>
                             </CardContent>
                             <CardFooter>
-                                <Button className={cn("w-full", plan.recommended ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-800 text-white hover:bg-zinc-700 hover:text-white")} variant={plan.recommended ? "default" : "outline"}>
+                                <Button
+                                    className={cn("w-full", plan.recommended ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-800 text-white hover:bg-zinc-700 hover:text-white")}
+                                    variant={plan.recommended ? "default" : "outline"}
+                                    onClick={() => window.location.href = `mailto:admin@100stackgrid.com?subject=Upgrade to ${plan.name} Plan`}
+                                >
                                     Get Started
                                 </Button>
                             </CardFooter>
