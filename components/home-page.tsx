@@ -120,7 +120,7 @@ export default function HomePage() {
                         <div className="flex items-center gap-4">
                             {user ? (
                                 <div className="flex items-center gap-2">
-                                    <span className="text-sm text-zinc-400 max-w-[100px] truncate">{user.email}</span>
+                                    <Link href="/profile" className="text-sm text-zinc-400 max-w-[100px] truncate hover:text-white transition-colors cursor-pointer">{user.email}</Link>
                                     <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-zinc-400 hover:text-white hover:bg-zinc-900">
                                         Sign Out
                                     </Button>

@@ -42,9 +42,9 @@ export function SiteHeader() {
 
                 {user ? (
                     <div className="flex items-center gap-2">
-                        <span className="text-sm text-zinc-400 hidden sm:inline-block max-w-[100px] truncate">
+                        <Link href="/profile" className="text-sm text-zinc-400 hidden sm:inline-block max-w-[100px] truncate hover:text-white transition-colors cursor-pointer">
                             {user.email}
-                        </span>
+                        </Link>
                         <Button
                             variant="ghost"
                             size="sm"
