@@ -114,10 +114,7 @@ export default function HomePage() {
                 <div className="max-w-6xl mx-auto px-6 pb-8 flex flex-col min-h-screen">
                     {/* Header: Sticky, Blurry, Black/50 */}
                     <nav className="sticky top-0 z-50 flex justify-between items-center py-4 mb-20 bg-black/50 backdrop-blur-md border-b border-white/10 -mx-6 px-6">
-                        <div className="flex items-center gap-3">
-                            <img src="/icon.png?v=final" alt="Logo" className="h-8 w-auto" />
-                            <div className="text-xl font-bold tracking-tighter">100StackGrid</div>
-                        </div>
+                        <div className="text-xl font-bold tracking-tighter">100StackGrid</div>
                         <div className="flex items-center gap-4">
                             {user ? (
                                 <div className="flex items-center gap-2">
@@ -206,8 +203,8 @@ export default function HomePage() {
 
                 {/* Header (App View) */}
                 <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setShowApp(false)}>
-                        <img src="/icon.png?v=final" alt="Logo" className="h-8 w-auto" />
+                    <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setShowApp(false)}>
+                        <div className="h-8 w-8 bg-zinc-900 text-white rounded-md flex items-center justify-center font-bold">100</div>
                         <div className="text-xl font-bold">StackGrid</div>
                     </div>
                     <div className="flex items-center gap-4">
