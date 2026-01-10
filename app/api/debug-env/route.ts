@@ -11,5 +11,6 @@ export async function GET() {
         geminiLength: gemini ? gemini.length : 0,
         hasSupabaseUrl: !!sbUrl,
         hasSupabaseKey: !!sbKey,
+        availableKeys: Object.keys(process.env).sort(),
     });
 }

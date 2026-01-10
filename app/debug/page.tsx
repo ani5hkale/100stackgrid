@@ -58,6 +58,15 @@ export default function DebugPage() {
                     </div>
                 </div>
 
+                <div className="border-t border-zinc-800 my-4"></div>
+
+                <div>
+                    <strong className="text-zinc-400">Detected Environment Keys:</strong>
+                    <div className="mt-2 p-2 bg-zinc-950 rounded text-xs text-zinc-500 max-h-60 overflow-y-auto font-mono whitespace-pre-wrap break-all">
+                        {status?.availableKeys?.join(", ") || "No keys detected"}
+                    </div>
+                </div>
+
                 <div className="mt-8 p-4 bg-zinc-950 text-xs text-zinc-500 rounded">
                     If any of these checkmarks are RED (❌), you must add them in Hostinger &rarr; Dashboard &rarr; Environment Variables.
                 </div>
