@@ -30,6 +30,15 @@ const plans = [
         features: ["Create 50 AI Tools", "Download source code", "Priority support", "Commercial license", "Direct developer access"],
         recommended: false,
     },
+    {
+        name: "Custom AI Site",
+        price: "Custom",
+        frequency: "",
+        description: "Tailored to your specific needs.",
+        features: ["Fully custom development", " Dedicated account manager", "White-label options", "On-premise deployment"],
+        recommended: false,
+        customAction: true,
+    },
 ];
 
 import { SiteHeader } from "@/components/site-header";
@@ -46,8 +55,8 @@ export default function PricingPage() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    {plans.map((plan) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                    {plans.map((plan: any) => (
                         <Card key={plan.name} className={cn("relative flex flex-col bg-zinc-900 border-zinc-800 text-white", plan.recommended && "border-white shadow-lg shadow-white/10 scale-105")}>
                             {plan.recommended && (
                                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-black px-3 py-1 text-xs font-medium rounded-full">
@@ -64,7 +73,7 @@ export default function PricingPage() {
                                     <span className="text-zinc-400">{plan.frequency}</span>
                                 </div>
                                 <ul className="space-y-3">
-                                    {plan.features.map((feature) => (
+                                    {plan.features.map((feature: string) => (
                                         <li key={feature} className="flex items-center text-sm text-zinc-300">
                                             <Check className="h-4 w-4 mr-2 text-green-400" />
                                             {feature}
@@ -76,9 +85,15 @@ export default function PricingPage() {
                                 <Button
                                     className={cn("w-full", plan.recommended ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-800 text-white hover:bg-zinc-700 hover:text-white")}
                                     variant={plan.recommended ? "default" : "outline"}
-                                    onClick={() => window.location.href = `mailto:admin@100stackgrid.com?subject=Upgrade to ${plan.name} Plan`}
+                                    onClick={() => {
+                                        if (plan.customAction) {
+                                            window.location.href = "mailto:custom@100stackgrid.com?subject=Inquiry for Custom AI Site";
+                                        } else {
+                                            window.location.href = `mailto:admin@100stackgrid.com?subject=Upgrade to ${plan.name} Plan`;
+                                        }
+                                    }}
                                 >
-                                    Get Started
+                                    {plan.customAction ? "Contact Us" : "Get Started"}
                                 </Button>
                             </CardFooter>
                         </Card>
