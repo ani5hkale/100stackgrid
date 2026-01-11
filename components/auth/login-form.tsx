@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
@@ -39,7 +40,7 @@ export default function LoginForm() {
                     router.push("/");
                     router.refresh();
                 } else {
-                    alert("Check your email for the confirmation link!");
+                    toast.success("Check your email for the confirmation link!");
                 }
             } else {
                 const { error } = await supabase.auth.signInWithPassword({
@@ -51,7 +52,7 @@ export default function LoginForm() {
                 router.refresh();
             }
         } catch (error: any) {
-            alert(error.message);
+            toast.error(error.message);
         } finally {
             setIsLoading(false);
         }

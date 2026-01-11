@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { toast } from "sonner";
 
 export default function HomePage() {
     const [idea, setIdea] = useState("");
@@ -63,9 +64,13 @@ export default function HomePage() {
             if (response.status === 403) {
                 const data = await response.json();
                 if (data.limitReached) {
-                    if (confirm("Free limit reached. Would you like to check our pricing?")) {
-                        router.push("/pricing");
-                    }
+                    toast("Free limit reached", {
+                        description: "Would you like to check our pricing?",
+                        action: {
+                            label: "View Pricing",
+                            onClick: () => router.push("/pricing"),
+                        },
+                    });
                     return;
                 }
             }
@@ -78,12 +83,12 @@ export default function HomePage() {
             const data = await response.json();
             setGeneratedCode(data.html);
             if (data.saved) {
-                alert("Project generated and saved to your Profile!");
+                toast.success("Project generated and saved to your Profile!");
             }
             setViewMode("preview");
         } catch (error: any) {
             console.error(error);
-            alert(error.message || "Something went wrong. Please check your API keys or subscription status.");
+            toast.error(error.message || "Something went wrong. Please check your API keys or subscription status.");
         } finally {
             setIsLoading(false);
         }
