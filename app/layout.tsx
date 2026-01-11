@@ -56,9 +56,6 @@ export const metadata: Metadata = {
     creator: "@100stackgrid",
     images: ["/og-image.png"],
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export default function RootLayout({

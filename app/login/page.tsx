@@ -1,5 +1,12 @@
 import LoginForm from "@/components/auth/login-form";
 
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: "Login",
+    description: "Sign in to 100StackGrid to access your AI tools and builder dashboard.",
+};
+
 export const dynamic = "force-dynamic";
 
 export default function LoginPage() {
