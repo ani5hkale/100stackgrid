@@ -63,7 +63,7 @@ export default function LoginForm() {
                 <CardTitle>{isSignUp ? "Create an Account" : "Welcome Back"}</CardTitle>
                 <CardDescription>
                     {isSignUp
-                        ? "Sign up to start generating SaaS tools."
+                        ? "Sign up to start generating AI tools."
                         : "Sign in to your account."}
                 </CardDescription>
             </CardHeader>

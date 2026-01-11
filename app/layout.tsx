@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "SaaS Generator",
-  description: "Generate single-file SaaS tools with AI",
+  title: "AI Tool Creator",
+  description: "Generate single-file AI tools instantly",
 };
 
 export default function RootLayout({

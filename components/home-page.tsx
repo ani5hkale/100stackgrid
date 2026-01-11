@@ -145,7 +145,7 @@ export default function HomePage() {
                     <div className="flex-1 flex flex-col items-center justify-center text-center space-y-8 max-w-4xl mx-auto -mt-20">
                         <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
                             Build, launch, and monetize <br className="hidden md:block" />
-                            your SaaS idea instantly.
+                            your AI Tool idea instantly.
                         </h1>
                         <p className="text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed">
                             The unified AI generator for builders, creators, and solo founders.
@@ -176,7 +176,7 @@ export default function HomePage() {
                                 <Wand2 className="h-6 w-6" />
                             </div>
                             <h3 className="text-lg font-bold mb-2 text-white">AI Powered Gen</h3>
-                            <p className="text-zinc-500 text-sm leading-relaxed">Visualize all your micro-SaaS projects. Describe it, and our AI builds the entire MVP in seconds.</p>
+                            <p className="text-zinc-500 text-sm leading-relaxed">Visualize all your micro-tools. Describe it, and our AI builds the entire MVP in seconds.</p>
                         </div>
                         <div className="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-colors">
                             <div className="mb-4 text-orange-400">
@@ -254,7 +254,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="text-center space-y-2 py-8">
-                    <h1 className="text-4xl font-bold tracking-tight">SaaS Generator</h1>
+                    <h1 className="text-4xl font-bold tracking-tight">AI Tool Creator</h1>
                     <p className="text-zinc-500">
                         Describe your idea, and we'll build a single-file MVP instantly.
                         {!user && <span className="block mt-2 text-sm text-orange-600">Login required to generate.</span>}
@@ -373,7 +373,7 @@ export default function HomePage() {
                                     <div className="h-16 w-16 rounded-full bg-zinc-100 flex items-center justify-center">
                                         <Wand2 className="h-8 w-8 text-zinc-300" />
                                     </div>
-                                    <p>Enter details to generate your SaaS.</p>
+                                    <p>Enter details to generate your AI App.</p>
                                 </div>
                             )}
                         </CardContent>

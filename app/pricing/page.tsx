@@ -11,7 +11,7 @@ const plans = [
         price: "₹2,000",
         frequency: "/ 5 Projects",
         description: "Perfect for testing the waters.",
-        features: ["Create 5 SaaS tools", "Download source code", "Basic support", "Commercial license"],
+        features: ["Create 5 AI Tools", "Download source code", "Basic support", "Commercial license"],
         recommended: false,
     },
     {
@@ -19,7 +19,7 @@ const plans = [
         price: "₹5,000",
         frequency: "/ 15 Projects",
         description: "For serious builders.",
-        features: ["Create 15 SaaS tools", "Download source code", "Priority support", "Commercial license", "Feature requests"],
+        features: ["Create 15 AI Tools", "Download source code", "Priority support", "Commercial license", "Feature requests"],
         recommended: true,
     },
     {
@@ -27,7 +27,7 @@ const plans = [
         price: "₹15,000",
         frequency: "/ 50 Projects",
         description: "Scale your empire.",
-        features: ["Create 50 SaaS tools", "Download source code", "Priority support", "Commercial license", "Direct developer access"],
+        features: ["Create 50 AI Tools", "Download source code", "Priority support", "Commercial license", "Direct developer access"],
         recommended: false,
     },
 ];
@@ -43,8 +43,6 @@ export default function PricingPage() {
                     <h1 className="text-4xl font-bold tracking-tight">Simple, Transparent Pricing</h1>
                     <p className="text-zinc-400 max-w-2xl mx-auto">
                         Start with one free tool generation. Upgrade to unlock unlimited potential.
-                        <br />
-                        <span className="font-semibold text-red-400">Strict No Refund Policy. Please test the free tier first.</span>
                     </p>
                 </div>
 
