@@ -106,7 +106,18 @@ export default function HomePage() {
         }
     };
 
-    // ... (existing handleDownload)
+    const handleDownload = () => {
+        if (!generatedCode) return;
+        const blob = new Blob([generatedCode], { type: "text/html" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${name.toLowerCase().replace(/\s+/g, "-")}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
 
     // ... (existing loading check)
 
