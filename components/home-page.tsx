@@ -128,7 +128,9 @@ export default function HomePage() {
                         <div className="flex items-center gap-4">
                             {user ? (
                                 <div className="flex items-center gap-2">
-                                    <Link href="/profile" className="text-sm text-zinc-400 max-w-[100px] truncate hover:text-white transition-colors cursor-pointer">{user.email}</Link>
+                                    <Link href="/profile" className="flex items-center justify-center p-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white transition-colors" title={user.email}>
+                                        <User className="h-5 w-5" />
+                                    </Link>
                                     <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-zinc-400 hover:text-white hover:bg-zinc-900">
                                         Sign Out
                                     </Button>
@@ -231,23 +233,22 @@ export default function HomePage() {
 
     // --- APP INTERFACE VIEW ---
     return (
-        <main className="min-h-screen bg-zinc-50 dark:bg-black font-sans text-zinc-900 dark:text-zinc-50 p-6 md:p-12">
-            <div className="max-w-6xl mx-auto space-y-8">
+        <main className="min-h-screen bg-black text-white font-sans selection:bg-zinc-800">
+            <div className="max-w-6xl mx-auto px-6 pb-8 flex flex-col min-h-screen">
 
-                {/* Header (App View) */}
-                <div className="flex justify-between items-center">
+                {/* Header (App View) - Sticky */}
+                <nav className="sticky top-0 z-50 flex justify-between items-center py-4 mb-8 bg-black/50 backdrop-blur-md border-b border-white/10 -mx-6 px-4 md:px-6">
                     <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setShowApp(false)}>
                         <div className="text-xl font-bold">StackGrid</div>
                     </div>
                     <div className="flex items-center gap-4">
                         {user ? (
                             <div className="flex items-center gap-2">
-                                <div className="flex items-center gap-2 text-sm text-zinc-600 bg-white border border-zinc-200 px-3 py-1.5 rounded-full">
-                                    <User className="h-4 w-4" />
-                                    <span className="max-w-[100px] truncate">{user.email}</span>
-                                </div>
+                                <Link href="/profile" className="flex items-center justify-center p-2 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white transition-colors" title={user.email}>
+                                    <User className="h-5 w-5" />
+                                </Link>
                                 <Button variant="ghost" size="sm" onClick={handleSignOut}>
-                                    <LogOut className="h-4 w-4" />
+                                    <LogOut className="h-5 w-5" />
                                 </Button>
                             </div>
                         ) : (
@@ -256,7 +257,7 @@ export default function HomePage() {
                             </Link>
                         )}
                     </div>
-                </div>
+                </nav>
 
                 <div className="text-center space-y-2 py-8">
                     <h1 className="text-4xl font-bold tracking-tight">AI Tool Creator</h1>
