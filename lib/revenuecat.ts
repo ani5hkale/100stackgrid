@@ -25,7 +25,7 @@ class RevenueCatService {
     public async login(userId: string) {
         this.init();
         try {
-            await Purchases.getSharedInstance().logIn(userId);
+            await (Purchases.getSharedInstance() as any).logIn(userId);
         } catch (error) {
             console.error("RevenueCat Login Error:", error);
         }
@@ -34,7 +34,7 @@ class RevenueCatService {
     public async logout() {
         if (!this.isInitialized) return;
         try {
-            await Purchases.getSharedInstance().logOut();
+            await (Purchases.getSharedInstance() as any).logOut();
         } catch (error) {
             console.error("RevenueCat Logout Error:", error);
         }
@@ -54,7 +54,7 @@ class RevenueCatService {
     public async purchasePackage(rcPackage: any) {
         this.init();
         try {
-            const { customerInfo } = await Purchases.getSharedInstance().purchasePackage(rcPackage);
+            const { customerInfo } = await (Purchases.getSharedInstance() as any).purchasePackage(rcPackage);
             return customerInfo;
         } catch (error: any) {
             if (error.userCancelled) {
