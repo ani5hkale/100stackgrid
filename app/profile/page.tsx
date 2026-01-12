@@ -141,6 +141,22 @@ export default function ProfilePage() {
                                         1 generation/modification = 1 credit.
                                     </p>
                                 </div>
+
+                                <div className="pt-4 border-t border-zinc-800">
+                                    <div className="flex justify-between mb-2 text-sm">
+                                        <span className="text-zinc-400">Active Projects</span>
+                                        <span className="font-bold text-white text-lg">
+                                            {apps.length}
+                                            <span className="text-zinc-500 text-sm font-normal"> / {profile?.generations_limit > 1000 ? "∞" : (profile?.generations_limit || 1)}</span>
+                                        </span>
+                                    </div>
+                                    <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                        <div
+                                            className="h-full bg-blue-500 transition-all duration-500"
+                                            style={{ width: `${profile?.generations_limit > 1000 ? 5 : Math.min((apps.length / (profile?.generations_limit || 1)) * 100, 100)}%` }}
+                                        />
+                                    </div>
+                                </div>
                             </div>
                             <Button className="w-full bg-white text-black hover:bg-zinc-200" onClick={() => router.push("/pricing")}>
                                 Buy More Credits
