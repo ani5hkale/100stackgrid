@@ -99,40 +99,51 @@ export default function ProfilePage() {
                         <CardContent>
                             <div className="grid grid-cols-2 gap-4 mt-2">
                                 <div className="p-4 bg-zinc-950 rounded-lg border border-zinc-800">
-                                    <div className="text-sm text-zinc-500 mb-1">Plan</div>
-                                    <div className="text-lg font-bold capitalize">{profile?.subscription_tier || "Free"}</div>
-                                </div>
-                                <div className="p-4 bg-zinc-950 rounded-lg border border-zinc-800">
                                     <div className="text-sm text-zinc-500 mb-1">Joined</div>
                                     <div className="text-lg font-bold">
                                         {new Date(user?.created_at).toLocaleDateString()}
                                     </div>
                                 </div>
+                                <div className="p-4 bg-zinc-950 rounded-lg border border-zinc-800">
+                                    <div className="text-sm text-zinc-500 mb-1">Lifetime Projects</div>
+                                    <div className="text-lg font-bold">{profile?.total_generations || profile?.generations_count || 0}</div>
+                                </div>
                             </div>
                         </CardContent>
                     </Card>
 
-                    {/* Usage Stats (The visual usage requested) */}
+                    {/* Billing & Credits Stats */}
                     <Card className="flex-1 bg-zinc-900 border-zinc-800 text-white">
-                        <CardHeader>
-                            <CardTitle>Usage</CardTitle>
-                            <CardDescription className="text-zinc-400">Your project limits.</CardDescription>
+                        <CardHeader className="flex flex-row justify-between items-center">
+                            <div>
+                                <CardTitle>Billing & Usage</CardTitle>
+                                <CardDescription className="text-zinc-400">Manage your subscription.</CardDescription>
+                            </div>
+                            <div className="px-3 py-1 rounded-full bg-zinc-800 text-xs font-mono uppercase text-zinc-400 border border-zinc-700">
+                                {profile?.plan_type || "Free"} Plan
+                            </div>
                         </CardHeader>
                         <CardContent>
-                            <div className="mb-4">
-                                <div className="flex justify-between mb-2 text-sm">
-                                    <span>Projects Created</span>
-                                    <span className="font-bold">{profile?.generations_count || 0} / {profile?.generations_limit || 1}</span>
-                                </div>
-                                <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
-                                    <div
-                                        className="h-full bg-white transition-all duration-500"
-                                        style={{ width: `${Math.min(((profile?.generations_count || 0) / (profile?.generations_limit || 1)) * 100, 100)}%` }}
-                                    />
+                            <div className="mb-6 space-y-4">
+                                <div>
+                                    <div className="flex justify-between mb-2 text-sm">
+                                        <span className="text-zinc-400">Credits Remaining</span>
+                                        <span className="font-bold text-white text-lg">{profile?.credits ?? 5}</span>
+                                    </div>
+                                    {/* Visual Bar for credits (Assuming 500 max for visual scale) */}
+                                    <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                        <div
+                                            className="h-full bg-white transition-all duration-500"
+                                            style={{ width: `${Math.min(((profile?.credits || 0) / 500) * 100, 100)}%` }}
+                                        />
+                                    </div>
+                                    <p className="text-xs text-zinc-500 mt-2">
+                                        1 generation/modification = 1 credit.
+                                    </p>
                                 </div>
                             </div>
-                            <Button variant="outline" className="w-full bg-transparent border-zinc-700 hover:bg-zinc-800" onClick={() => router.push("/pricing")}>
-                                Increase Limit
+                            <Button className="w-full bg-white text-black hover:bg-zinc-200" onClick={() => router.push("/pricing")}>
+                                Buy More Credits
                             </Button>
                         </CardContent>
                     </Card>

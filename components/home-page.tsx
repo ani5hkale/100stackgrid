@@ -23,6 +23,10 @@ export default function HomePage() {
     const [checkingAuth, setCheckingAuth] = useState(true);
     const [showApp, setShowApp] = useState(false);
 
+    // Modification State
+    const [modificationPrompt, setModificationPrompt] = useState("");
+    const [isModifying, setIsModifying] = useState(false);
+
     const supabase = createClient();
     const router = useRouter();
 
@@ -71,8 +75,6 @@ export default function HomePage() {
     };
 
     const handleGenerate = async () => {
-        // ... (Existing generate logic, but removed the user/idea checks since they happen before)
-        // Actually, keep checks for safety.
         if (!user) { router.push("/login"); return; }
         setIsLoading(true);
         setGeneratedCode(null);
@@ -84,7 +86,6 @@ export default function HomePage() {
                 body: JSON.stringify({ idea, name, logo }),
             });
 
-            // ... (rest of existing handleGenerate logic: 401, 403, success, etc)
             if (response.status === 401) { router.push("/login"); return; }
             if (response.status === 403) {
                 const data = await response.json();
@@ -106,6 +107,44 @@ export default function HomePage() {
         }
     };
 
+    const handleModify = async () => {
+        if (!modificationPrompt) return toast.error("Please enter a modification instruction");
+        if (!generatedCode) return toast.error("No code to modify");
+
+        setIsModifying(true);
+        try {
+            const response = await fetch("/api/generate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    action: "modify",
+                    idea: modificationPrompt,
+                    previousCode: generatedCode
+                }),
+            });
+
+            if (response.status === 401) { router.push("/login"); return; }
+            if (response.status === 403) {
+                const data = await response.json();
+                if (data.limitReached) {
+                    toast.error("Limit reached. Please upgrade.");
+                    return;
+                }
+            }
+
+            if (!response.ok) throw new Error((await response.json()).error || "Modification failed");
+
+            const data = await response.json();
+            setGeneratedCode(data.html);
+            setModificationPrompt(""); // Clear input
+            toast.success("Design updated! (-1 credit)");
+        } catch (error: any) {
+            toast.error(error.message);
+        } finally {
+            setIsModifying(false);
+        }
+    };
+
     const handleDownload = () => {
         if (!generatedCode) return;
         const blob = new Blob([generatedCode], { type: "text/html" });
@@ -118,10 +157,6 @@ export default function HomePage() {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
     };
-
-    // ... (existing loading check)
-
-    // ... (existing Landing Page View)
 
     if (checkingAuth) {
         return (
@@ -236,9 +271,6 @@ export default function HomePage() {
                             </a>
                             <a href="https://reddit.com/r/100stackgrid" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors" aria-label="Reddit">
                                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z" /></svg>
-                            </a>
-                            <a href="https://x.com/100stackgrid" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-white transition-colors" aria-label="X">
-                                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
                             </a>
                         </div>
                     </div>
@@ -404,12 +436,12 @@ export default function HomePage() {
                     </Card>
 
                     {/* Preview Section */}
-                    <Card className="md:col-span-2 min-h-[500px] flex flex-col">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <Card className="md:col-span-2 min-h-[500px] flex flex-col relative group">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 bg-white border-b border-zinc-100 rounded-t-lg z-10">
                             <div className="space-y-1">
                                 <CardTitle>Preview</CardTitle>
                                 <CardDescription>
-                                    {generatedCode ? "Your app is ready." : "Waiting for generation..."}
+                                    {generatedCode ? "Interactive Preview" : "Waiting for generation..."}
                                 </CardDescription>
                             </div>
                             <div className="flex items-center space-x-2">
@@ -434,27 +466,57 @@ export default function HomePage() {
                                     </button>
                                 </div>
                                 {generatedCode && (
-                                    <Button variant="outline" size="sm" onClick={handleDownload}>
+                                    <Button variant="outline" size="sm" onClick={handleDownload} className="h-8">
                                         <Download className="h-4 w-4 mr-2" />
                                         Download
                                     </Button>
                                 )}
                             </div>
                         </CardHeader>
+
                         <CardContent className="flex-1 p-0 overflow-hidden relative bg-zinc-100/50">
                             {generatedCode ? (
-                                viewMode === "preview" ? (
-                                    <iframe
-                                        srcDoc={generatedCode}
-                                        className="w-full h-full border-0"
-                                        title="Preview"
-                                        sandbox="allow-scripts allow-forms allow-same-origin allow-modals"
-                                    />
-                                ) : (
-                                    <div className="relative w-full h-full overflow-auto bg-zinc-950 p-4 text-xs text-zinc-300 font-mono">
-                                        <pre>{generatedCode}</pre>
-                                    </div>
-                                )
+                                <>
+                                    {viewMode === "preview" ? (
+                                        <iframe
+                                            srcDoc={generatedCode}
+                                            className="w-full h-full border-0"
+                                            title="Preview"
+                                            sandbox="allow-scripts allow-forms allow-same-origin allow-modals"
+                                        />
+                                    ) : (
+                                        <div className="relative w-full h-full overflow-auto bg-zinc-950 p-4 text-xs text-zinc-300 font-mono">
+                                            <pre>{generatedCode}</pre>
+                                        </div>
+                                    )}
+
+                                    {/* Modification Bar (Floating at bottom) */}
+                                    {viewMode === "preview" && (
+                                        <div className="absolute bottom-4 left-4 right-4 z-20">
+                                            <div className="bg-white/90 backdrop-blur-sm border border-zinc-200 shadow-lg p-2 rounded-xl flex gap-2 items-center ring-1 ring-zinc-900/5">
+                                                <div className="pl-3 text-zinc-400">
+                                                    <Wand2 className="h-4 w-4" />
+                                                </div>
+                                                <input
+                                                    className="flex-1 bg-transparent border-none text-sm focus:ring-0 placeholder:text-zinc-400 text-zinc-800"
+                                                    placeholder="Describe changes (e.g., 'Make the button red', 'Add a footer')..."
+                                                    value={modificationPrompt}
+                                                    onChange={(e) => setModificationPrompt(e.target.value)}
+                                                    onKeyDown={(e) => e.key === 'Enter' && handleModify()}
+                                                    disabled={isModifying}
+                                                />
+                                                <Button
+                                                    size="sm"
+                                                    onClick={handleModify}
+                                                    disabled={isModifying || !modificationPrompt}
+                                                    className="rounded-lg bg-black text-white hover:bg-zinc-800 h-8 px-4"
+                                                >
+                                                    {isModifying ? <Loader2 className="animate-spin h-3 w-3" /> : "Refine"}
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </>
                             ) : (
                                 <div className="flex flex-col items-center justify-center h-full text-zinc-400 space-y-4">
                                     <div className="h-16 w-16 rounded-full bg-zinc-100 flex items-center justify-center">
