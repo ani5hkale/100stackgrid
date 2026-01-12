@@ -1,18 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { revenueCat } from "@/lib/revenuecat";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/utils/supabase/client";
+import { SiteHeader } from "@/components/site-header";
 
 const plans = [
     {
         name: "Starter",
         priceINR: "₹2,000",
         priceUSD: "$19",
+        valueINR: 2000,
+        valueUSD: 19,
         frequency: "/ 5 Projects",
         description: "Perfect for testing the waters.",
         features: ["Create 5 AI Tools", "Download source code", "Basic support", "Commercial license"],
@@ -22,6 +26,8 @@ const plans = [
         name: "Pro",
         priceINR: "₹5,000",
         priceUSD: "$49",
+        valueINR: 5000,
+        valueUSD: 49,
         frequency: "/ 15 Projects",
         description: "For serious builders.",
         features: ["Create 15 AI Tools", "Download source code", "Priority support", "Commercial license", "Feature requests"],
@@ -31,6 +37,8 @@ const plans = [
         name: "Business",
         priceINR: "₹15,000",
         priceUSD: "$149",
+        valueINR: 15000,
+        valueUSD: 149,
         frequency: "/ 50 Projects",
         description: "Scale your empire.",
         features: ["Create 50 AI Tools", "Download source code", "Priority support", "Commercial license", "Direct developer access"],
@@ -48,15 +56,24 @@ const plans = [
     },
 ];
 
-import { SiteHeader } from "@/components/site-header";
-
 export default function PricingPage() {
     const [currency, setCurrency] = useState<"INR" | "USD">("INR");
-    const [loadingPrice, setLoadingPrice] = useState(false);
+    const [user, setUser] = useState<any>(null);
+    const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+
+    const router = useRouter();
+    const supabase = createClient();
+
+    useEffect(() => {
+        const getUser = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            setUser(user);
+        };
+        getUser();
+    }, [supabase]);
 
     const toggleCurrency = (c: "INR" | "USD") => {
         setCurrency(c);
-        // In a real app, you'd fetch formatted prices here if dynamic
     };
 
     const getPrice = (plan: any) => {
@@ -70,18 +87,65 @@ export default function PricingPage() {
             return;
         }
 
-        if (currency === "INR") {
-            window.location.href = `mailto:admin@100stackgrid.com?subject=Upgrade to ${plan.name} Plan (India)`;
-        } else {
-            // International / RevenueCat Flow
-            // For this demo, we'll just log or alert connection.
-            // In production, you would map plan.name.toLowerCase() to a RevenueCat package
-            // const offerings = await revenueCat.getOfferings();
-            // const pkg = offerings?.current?.availablePackages.find(...)
-            window.location.href = `mailto:admin@100stackgrid.com?subject=Upgrade to ${plan.name} Plan (International)`;
-            // NOTE: Fully automatic purchase requires setup of products in RC dashboard first.
-            // We fallback to mailto for safety until products are confirmed live.
-            toast.info("Redirecting to payment inquiry...", { description: "Automatic checkout coming soon." });
+        if (!user) {
+            toast.error("Please log in to upgrade.");
+            router.push("/login");
+            return;
+        }
+
+        setProcessingPlan(plan.name);
+        toast.loading("Redirecting to PayU...");
+
+        try {
+            const txnid = "TXN" + Date.now();
+            const amount = currency === "INR" ? plan.valueINR : plan.valueUSD;
+            const productinfo = plan.name;
+            const firstname = user.user_metadata?.full_name || "User";
+            const email = user.email!;
+
+            // Get Hash
+            const response = await fetch("/api/payment/payu-hash", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ txnid, amount, productinfo, firstname, email })
+            });
+            const data = await response.json();
+
+            if (data.error) throw new Error(data.error);
+
+            // Construct Form
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = "https://test.payu.in/_payment";
+
+            const params = {
+                key: data.key,
+                txnid: txnid,
+                amount: amount,
+                productinfo: productinfo,
+                firstname: firstname,
+                email: email,
+                phone: "9999999999",
+                surl: `${window.location.origin}/payment/success`,
+                furl: `${window.location.origin}/payment/failure`,
+                hash: data.hash
+            };
+
+            for (const [key, value] of Object.entries(params)) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = String(value);
+                form.appendChild(input);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+
+        } catch (error: any) {
+            console.error(error);
+            toast.error("Payment initiation failed.");
+            setProcessingPlan(null);
         }
     };
 
@@ -145,8 +209,9 @@ export default function PricingPage() {
                                     className={cn("w-full", plan.recommended ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-800 text-white hover:bg-zinc-700 hover:text-white")}
                                     variant={plan.recommended ? "default" : "outline"}
                                     onClick={() => handleSubscribe(plan)}
+                                    disabled={processingPlan === plan.name}
                                 >
-                                    {plan.customAction ? "Contact Us" : (currency === "INR" ? "Get Started" : "Subscribe")}
+                                    {plan.customAction ? "Contact Us" : (processingPlan === plan.name ? "Processing..." : (currency === "INR" ? "Get Started" : "Subscribe"))}
                                 </Button>
                             </CardFooter>
                         </Card>
