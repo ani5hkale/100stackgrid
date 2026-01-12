@@ -83,11 +83,15 @@ export async function POST(req: Request) {
         // Decode Base64 previousCode if action is modify
         if (action === 'modify' && previousCode) {
             try {
-                previousCode = Buffer.from(previousCode, 'base64').toString('utf-8');
+                const buffer = Buffer.from(previousCode, 'base64');
+                previousCode = buffer.toString('utf-8');
+                console.log("Modify Request: Decoded previousCode length:", previousCode.length);
             } catch (e) {
                 console.error("Failed to decode previousCode", e);
                 return NextResponse.json({ error: "Invalid code encoding" }, { status: 400 });
             }
+        } else if (action === 'modify') {
+            console.warn("Modify Request: MISSING previousCode payload");
         }
 
         // Validate Inputs
@@ -121,9 +125,11 @@ export async function POST(req: Request) {
             **MODIFICATION REQUEST**: ${idea}
 
             **INSTRUCTIONS**:
+            - You are modifying an specific existing file.
             - Return the COMPLETE updated HTML code.
+            - IMPLEMENT the requested changes immediately.
+            - Do not just add comments, write the actual code.
             - Keep existing functionality unless asked to remove.
-            - Apply the requested changes strictly.
             `;
         } else {
             prompt = `

@@ -488,6 +488,7 @@ export default function HomePage() {
                                 <>
                                     {viewMode === "preview" ? (
                                         <iframe
+                                            key={generatedCode.length + "-" + Date.now()} // Force refresh on every render
                                             srcDoc={generatedCode}
                                             className="w-full h-full border-0"
                                             title="Preview"
