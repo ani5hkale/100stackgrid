@@ -78,7 +78,17 @@ export async function POST(req: Request) {
             );
         }
 
-        const { idea, name, logo, action, previousCode } = await req.json();
+        let { idea, name, logo, action, previousCode } = await req.json();
+
+        // Decode Base64 previousCode if action is modify
+        if (action === 'modify' && previousCode) {
+            try {
+                previousCode = Buffer.from(previousCode, 'base64').toString('utf-8');
+            } catch (e) {
+                console.error("Failed to decode previousCode", e);
+                return NextResponse.json({ error: "Invalid code encoding" }, { status: 400 });
+            }
+        }
 
         // Validate Inputs
         if (!idea && action !== 'modify') {

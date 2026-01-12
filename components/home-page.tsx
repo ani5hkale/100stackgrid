@@ -113,28 +113,37 @@ export default function HomePage() {
 
         setIsModifying(true);
         try {
+            // Encode code to base64 to avoid WAF/Firewall blocking HTML tags in JSON body
+            // Handling unicode characters properly
+            const encodedCode = btoa(unescape(encodeURIComponent(generatedCode)));
+
             const response = await fetch("/api/generate", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     action: "modify",
                     idea: modificationPrompt,
-                    previousCode: generatedCode
+                    previousCode: encodedCode
                 }),
             });
 
             if (response.status === 401) { router.push("/login"); return; }
+
+            const isJson = response.headers.get("content-type")?.includes("application/json");
+            const data = isJson ? await response.json() : null;
+
             if (response.status === 403) {
-                const data = await response.json();
-                if (data.limitReached) {
+                if (data && data.limitReached) {
                     toast.error("Limit reached. Please upgrade.");
                     return;
                 }
             }
 
-            if (!response.ok) throw new Error((await response.json()).error || "Modification failed");
+            if (!response.ok) {
+                const errorMessage = data?.error || (await response.text()) || "Modification failed";
+                throw new Error(errorMessage);
+            }
 
-            const data = await response.json();
             setGeneratedCode(data.html);
             setModificationPrompt(""); // Clear input
             toast.success("Design updated! (-1 credit)");
