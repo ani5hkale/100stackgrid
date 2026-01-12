@@ -18,7 +18,7 @@ class RevenueCatService {
     public init() {
         if (this.isInitialized) return;
         Purchases.setLogLevel(LogLevel.Debug);
-        Purchases.configure({ apiKey: API_KEY, appUserId: null }); // Anonymous ID initially
+        Purchases.configure({ apiKey: API_KEY, appUserId: null as any }); // Anonymous ID initially
         this.isInitialized = true;
     }
 
